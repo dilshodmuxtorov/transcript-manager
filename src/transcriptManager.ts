@@ -26,6 +26,10 @@ export function getAll(): Transcript[] {
   return allTranscripts;
 }
 
+export function getStudentCount(): number {
+  return allTranscripts.length;
+}
+
 // manages the student IDs (class follows the singleton pattern)
 class StudentIDManager {
   private static lastUsedID = 0;

@@ -1,5 +1,5 @@
 import * as db from './transcriptManager';
-import { addStudent } from './transcriptManager';
+import { addStudent, getStudentCount } from './transcriptManager';
 
 describe('Testing addStudent() method', () => {
   beforeEach(() => {
@@ -9,6 +9,10 @@ describe('Testing addStudent() method', () => {
   it('should create 4 dummy students when you call initialize()', () => {
     const transcripts = db.getAll();
     expect(transcripts.length).toBe(4);
+  });
+
+  it('should report correct student count after initialization', () => {
+    expect(getStudentCount()).toBe(4);
   });
 
   it('should check valid inputs for addStudent()', () => {
